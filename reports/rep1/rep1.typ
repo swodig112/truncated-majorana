@@ -182,3 +182,21 @@ $
 This shows that if our initial states are $ket(0), ket(R L_im)$ we will see particles after the transformation.
 
 == One Particle States
+ 
+We want to see which out-state a one-particle in-state corresponds to:
+$
+    ket(R_im)
+        &= a_R^+ ket(0)\
+        &= e^(-i θ)(u c_R^+ + v c_L) (u ket(Ω) - v ket(R L_our))\
+        &= e^(-i θ) (u^2 c_R^+ - v^2 c_L c_R^+ c_L^+) ket(Ω)\
+        &= e^(-i θ) (u^2 c_R^+ + v^2 c_R^+ c_L c_L^+) ket(Ω)\
+        &= e^(-i θ) (u^2 c_R^+ + v^2 c_R^+) ket(Ω)\
+        &= e^(-i θ) ket(R_our)
+$
+
+Through a similar procedure we can find $L_im$ as well and arrive at the following results:
+$
+    #box(stroke: 1pt + black,inset:8pt,
+        [$ket(R_im) = e^(-i θ) ket(R_our)\
+        ket(L_im) = e^(-i θ) ket(L_our)$])
+$
