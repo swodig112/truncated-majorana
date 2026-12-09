@@ -256,4 +256,20 @@ theorem dagger_smul (c : ℂ) (x : FreeExpr) :
     simp_rw [Algebra.smul_def]
     rw [dagger_mul, dagger_algebraMap, Algebra.commutes]
 
+theorem dagger_involution (x : FreeExpr) :
+    dagger (dagger x) = x := by
+  induction x using FreeAlgebra.induction with
+  | grade0 c =>
+      rw [dagger_algebraMap]
+      rw [dagger_algebraMap]
+      simp
+  | grade1 g =>
+      simpa [ofGenerator] using dagger_dagger_generator g
+  | mul a b ha hb =>
+      rw [dagger_mul, dagger_mul]
+      rw [ha, hb]
+  | add a b ha hb =>
+      rw [dagger_add, dagger_add]
+      rw [ha, hb]
+
 end TwoModeFermions
