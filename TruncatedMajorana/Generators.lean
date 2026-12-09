@@ -147,6 +147,7 @@ theorem daggerOpHom_on_generator (g : Generator) :
 -- #print Algebra
 -- #print FreeAlgebra
 
+@[simp]
 def dagger (x : FreeExpr) : FreeExpr :=
   MulOpposite.unop (α := FreeExpr) (daggerOpHom x)
 
@@ -171,6 +172,7 @@ theorem dagger_mul (x y : FreeExpr) :
       rw [RingHom.map_mul]
       rfl
 
+@[simp]
 theorem dagger_annihilator (m : Mode) :
     dagger (annihilator m) = creator m := by
     unfold annihilator
@@ -179,6 +181,7 @@ theorem dagger_annihilator (m : Mode) :
     unfold Generator.dagger
     rfl
 
+@[simp]
 theorem dagger_creator (m : Mode) :
     dagger (creator m) = annihilator m := by
     unfold annihilator creator
@@ -222,6 +225,18 @@ theorem dagger_dagger_generator_sum
 theorem Generator.toFreeExpr.dagger (g : Generator) :
     toFreeExpr (Generator.dagger g) =
       TwoModeFermions.dagger (toFreeExpr g) := by
-  simp [Generator.toFreeExpr, TwoModeFermions.dagger_ofGenerator]
+    simp_rw [Generator.toFreeExpr, TwoModeFermions.dagger_ofGenerator]
+    
+  -- simp [Generator.toFreeExpr, TwoModeFermions.dagger_ofGenerator]
+
+@[simp]
+theorem dagger_zero :
+  dagger (0 : FreeExpr) = (0 : FreeExpr) := by
+    simp [dagger]
+
+@[simp]
+theorem dagger_one :
+  dagger (1 : FreeExpr) = (1 : FreeExpr) := by
+    simp [dagger]
 
 end TwoModeFermions
