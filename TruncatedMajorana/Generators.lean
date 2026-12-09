@@ -250,12 +250,14 @@ theorem dagger_algebraMap (c : ℂ) :
     rw [((FreeAlgebra.lift ℂ) generatorDaggerMap).commutes c]
     rfl
 
+@[simp]
 theorem dagger_smul (c : ℂ) (x : FreeExpr) :
     dagger (c • x) = star c • dagger x := by
     -- unfold dagger
     simp_rw [Algebra.smul_def]
     rw [dagger_mul, dagger_algebraMap, Algebra.commutes]
 
+@[simp]
 theorem dagger_involution (x : FreeExpr) :
     dagger (dagger x) = x := by
   induction x using FreeAlgebra.induction with
