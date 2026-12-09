@@ -239,4 +239,21 @@ theorem dagger_one :
   dagger (1 : FreeExpr) = (1 : FreeExpr) := by
     simp [dagger]
 
+@[simp]
+theorem dagger_algebraMap (c : ℂ) :
+    dagger (algebraMap ℂ FreeExpr c) =
+      algebraMap ℂ FreeExpr (star c) := by
+    unfold dagger
+    unfold daggerOpHom
+    rw [AlgHom.toRingHom_eq_coe]
+    rw [AlgHom.coe_toRingHom]
+    rw [((FreeAlgebra.lift ℂ) generatorDaggerMap).commutes c]
+    rfl
+
+theorem dagger_smul (c : ℂ) (x : FreeExpr) :
+    dagger (c • x) = star c • dagger x := by
+    -- unfold dagger
+    simp_rw [Algebra.smul_def]
+    rw [dagger_mul, dagger_algebraMap, Algebra.commutes]
+
 end TwoModeFermions
