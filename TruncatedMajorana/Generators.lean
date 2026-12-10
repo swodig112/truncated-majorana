@@ -30,16 +30,12 @@ theorem Generator.mode_dagger_dagger (g : Generator) :
         getmode g.dagger.dagger = getmode g := by
           cases g <;> rfl
 
--- #eval getmode (Generator.annihilation .left)
-
 -- This is a free associative algebra apparently
 abbrev FreeExpr := FreeAlgebra ℂ Generator
 
 -- Actually uses generators to generate an algebra
 def ofGenerator (g : Generator) : FreeExpr :=
   FreeAlgebra.ι ℂ g
-
--- #check ofGenerator (Generator.annihilation .left)
 
 -- Just some shorthand notation
 def annihilator (m : Mode) : FreeExpr :=
@@ -123,29 +119,6 @@ theorem daggerOpHom_on_generator (g : Generator) :
     rw [AlgHom.toRingHom_eq_coe]
     rw [AlgHom.coe_toRingHom]
     rw [FreeAlgebra.lift_ι_apply]
-    -- exact FreeAlgebra.lift_ι_apply generatorDaggerMap g
-    -- rw [FreeAlgebra.lift_ι_apply]
-    -- rw [FreeAlgebra.lift_ι_apply]
-    -- unfold generatorDaggerMap
-  -- simp [daggerOpHom, ofGenerator, generatorDaggerMap]
-
-
--- theorem daggerOpHom_on_generator (g : Generator) :
-    -- daggerOpHom (ofGenerator g) =
-      -- MulOpposite.op (ofGenerator (Generator.dagger g)) := by
-  -- rw [← FreeAlgebra.lift_ι_apply daggerOpHom]
-  -- rw [← Generator.toFreeExpr.dagger]
-
--- #check FreeAlgebra.lift_ι_apply  
--- #check ofGenerator
--- #check DFunLike.coe
--- #check DFunLike.coe
---   ((FreeAlgebra.lift ℂ) generatorDaggerMap)
--- #print SMul
--- #print Semiring
--- #print CommSemiring
--- #print Algebra
--- #print FreeAlgebra
 
 @[simp]
 def dagger (x : FreeExpr) : FreeExpr :=
@@ -227,8 +200,6 @@ theorem Generator.toFreeExpr.dagger (g : Generator) :
       TwoModeFermions.dagger (toFreeExpr g) := by
     simp_rw [Generator.toFreeExpr, TwoModeFermions.dagger_ofGenerator]
     
-  -- simp [Generator.toFreeExpr, TwoModeFermions.dagger_ofGenerator]
-
 @[simp]
 theorem dagger_zero :
   dagger (0 : FreeExpr) = (0 : FreeExpr) := by
@@ -253,7 +224,6 @@ theorem dagger_algebraMap (c : ℂ) :
 @[simp]
 theorem dagger_smul (c : ℂ) (x : FreeExpr) :
     dagger (c • x) = star c • dagger x := by
-    -- unfold dagger
     simp_rw [Algebra.smul_def]
     rw [dagger_mul, dagger_algebraMap, Algebra.commutes]
 
